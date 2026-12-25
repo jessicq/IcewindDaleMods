@@ -1,0 +1,19 @@
+
+/**************************************************************************************************
+									Darkness Spawns' Script
+**************************************************************************************************/
+
+IF 
+	Global("QI#RiniyaSoulFight","GLOBAL",5)
+THEN
+RESPONSE #100
+	Attack("QI#RIN")
+END 
+
+// If Riniya is Killed
+IF
+	Dead("QI#RIN")
+THEN
+RESPONSE #100
+	Attack(LastSeenBy())
+END

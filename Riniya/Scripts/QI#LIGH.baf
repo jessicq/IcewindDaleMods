@@ -1,0 +1,19 @@
+IF
+	InParty("QI#RIN")
+	See("QI#RIN")
+	Global("QI#RiniyaProtected","GLOBAL",1)
+	Global("QI#RiniyaLight","GLOBAL",0)
+THEN
+RESPONSE #100
+	SetGlobal("QI#RiniyaLight","GLOBAL",1)
+END 
+
+IF
+	InParty("QI#RIN")
+	See("QI#RIN")
+	Global("QI#RiniyaProtected","GLOBAL",1)
+	Global("QI#RiniyaLight","GLOBAL",1)	
+THEN
+RESPONSE #100
+	StartDialogueNoSet("QI#RIN")
+END 

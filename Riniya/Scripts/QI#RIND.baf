@@ -1,0 +1,63 @@
+
+// Friendship Talk 10: Dreams
+IF
+	See(Player1)
+	InParty(Myself)
+	!StateCheck(Myself,CD_STATE_NOTVALID)
+	!StateCheck(Player1,CD_STATE_NOTVALID)
+	CombatCounter(0)
+	!See([ENEMY])
+	RealGlobalTimerExpired("QI#RiniyaFriendshipTimer","GLOBAL")
+	Global("QI#RiniyaFriendshipActive","GLOBAL",0)
+	Global("QI#RiniyaFriendshipTalk","GLOBAL",19)
+THEN
+RESPONSE #100
+	IncrementGlobal("QI#RiniyaFriendshipTalk","GLOBAL",1)
+END 
+
+IF
+	See(Player1)
+	InParty(Myself)
+	!StateCheck(Myself,CD_STATE_NOTVALID)
+	!StateCheck(Player1,CD_STATE_NOTVALID)
+	CombatCounter(0)
+	!See([ENEMY])
+	RealGlobalTimerExpired("QI#RiniyaFriendshipTimer","GLOBAL")
+	Global("QI#RiniyaFriendshipActive","GLOBAL",0)
+	Global("QI#RiniyaFriendshipTalk","GLOBAL",20)
+THEN
+RESPONSE #100
+	StartDialogueNoSet(Player1)
+END 
+
+
+// Friendship Talk 13: Falling
+IF
+	See(Player1)
+	InParty(Myself)
+	!StateCheck(Myself,CD_STATE_NOTVALID)
+	!StateCheck(Player1,CD_STATE_NOTVALID)
+	CombatCounter(0)
+	!See([ENEMY])
+	RealGlobalTimerExpired("QI#RiniyaFriendshipTimer","GLOBAL")
+	Global("QI#RiniyaFriendshipActive","GLOBAL",0)
+	Global("QI#RiniyaFriendshipTalk","GLOBAL",25)
+THEN
+RESPONSE #100
+	IncrementGlobal("QI#RiniyaFriendshipTalk","GLOBAL",1)
+END 
+
+IF
+	See(Player1)
+	InParty(Myself)
+	!StateCheck(Myself,CD_STATE_NOTVALID)
+	!StateCheck(Player1,CD_STATE_NOTVALID)
+	CombatCounter(0)
+	!See([ENEMY])
+	RealGlobalTimerExpired("QI#RiniyaFriendshipTimer","GLOBAL")
+	Global("QI#RiniyaFriendshipActive","GLOBAL",0)
+	Global("QI#RiniyaFriendshipTalk","GLOBAL",26)
+THEN
+RESPONSE #100
+	StartDialogueNoSet(Player1)
+END 

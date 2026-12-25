@@ -1,0 +1,22 @@
+/**************************************************************************************************
+									Darkness Script
+**************************************************************************************************/
+
+IF
+	InParty("QI#RIN")
+	See("QI#RIN")
+	Global("QI#RiniyaSoulFight","GLOBAL",2)
+THEN
+RESPONSE #100
+	SetGlobal("QI#RiniyaSoulFight","GLOBAL",3)
+	Dialogue("QI#RIN")
+END 
+
+IF
+	InParty("QI#RIN")
+	See("QI#RIN")
+	Global("QI#RiniyaSoulFight","GLOBAL",3)
+THEN
+RESPONSE #100
+	Dialogue("QI#RIN")
+END 

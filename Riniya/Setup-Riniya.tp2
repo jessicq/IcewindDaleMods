@@ -1,0 +1,263 @@
+BACKUP ~Riniya/backup~
+AUTHOR ~jmaeq~
+VERSION ~v1.0~
+
+ALWAYS
+  INCLUDE ~%MOD_FOLDER%/Library/fl#add_kit_ee.tpa~
+  INCLUDE ~%MOD_FOLDER%/Library/functions.tpa~
+END
+
+AUTO_TRA ~Riniya\%s~
+LANGUAGE ~English~ ~English~ ~Riniya/English/setup.tra~
+
+
+BEGIN @1000 /*~Riniya for IWD:EE~*/ DESIGNATED 1000 LABEL RiniyaMain
+
+    APPEND ~STATE.IDS~ ~0x80101FEF CD_STATE_NOTVALID~
+    UNLESS ~CD_STATE_NOTVALID~
+
+/**************************************************************************************************
+									Troubled Soul Kit 
+**************************************************************************************************/
+
+	ADD_KIT ~QI#TROUS~
+
+	~QI#TROUS 1 1 1 1 1 1 1 1~
+    ~QI#TROUS 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+	~QI#TROUS 0 0 0 9 0 9~
+	~QI#TROUS 0 0 0 0 0 0~
+	~QI#TROUS 0 0 0 0 0 0~
+    ~QI#TROUS 0 0 0 0 0 0~
+	~QI#TROUS 1 1 1 1 1 1 1 1 1~
+	~QI#TROUS 0 0 0 0 0 0~
+	~%MOD_FOLDER%/TroubledSoul/QI#TROUS.2da~
+	~K_S_H	 K_S_E  K_S_HE~
+	~0x00004000	19~
+	~So0~
+	~CHAN09 * HELM07 BAG20 RING06 RING31 * BOOT01 AMUL19 BRAC16 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN4,2 POTN14,5 HAM07 SW1H27 STAF08~
+	SAY @0 /*~troubled soul~*/
+	SAY @1 /*~Troubled Soul~*/
+	SAY @2 /*~TROUBLED SOUL: Purity and corruption are constantly battling for dominance within one's soul. The powers manifested in the Troubled Soul are thrust upon them by the waging war between the divine and the demon within. Troubled Souls have no choice but to endure the conflict between good and evil for as long as they may live, and when they draw upon their magic, they must sacrifice their physical well-being to heal or to harm.
+	
+	Advantages:
+	- Ten divine spells are added to her repertoire, all the way up to the 5th level. These are listed below:
+		1st level: Cure Light Wounds and Cause Light Wounds.
+		4th Level: Cure Moderate Wounds and Cause Moderate Wounds.
+		6th Level: Cure Medium Wounds and Cause Medium Wounds.
+		8th Level: Cure Serious Wounds and Cause Serious Wounds.
+		10th Level: Mass Cure Light Wounds and Mass Cause Light Wounds.
+
+	Disadvantages:
+	- Incurs a -2 penalty to Constitution~*/
+	
+	
+	LAF fl#add_kit_ee
+		STR_VAR kit_name = ~QI#TROUS~
+	END 
+	
+	// Deductions to Constitution
+	COPY_EXISTING ~abclsmod.2da~ ~override~
+	COUNT_2DA_COLS cols 
+	READ_2DA_ENTRIES_NOW rows cols 
+	FOR (row = 1; row < rows; ++row) BEGIN 
+	  READ_2DA_ENTRY_FORMER rows row 0 ~text~ 
+	  PATCH_IF ~%text%~ STRING_EQUAL_CASE ~QI#TROUS~ BEGIN
+	    SET patch_row = %row%
+		SET_2DA_ENTRY (%patch_row%) 3 cols %-2%
+	  END
+	END
+
+	// Credits to Caedwyr for the functionality to add more spells to the sorcerer's arsenal
+	LAF divine_to_arcane INT_VAR spell_level = 1 STR_VAR source = sppr103 destination = ~QI#TS103~ END //cure light wounds
+	LAF divine_to_arcane INT_VAR spell_level = 1 STR_VAR source = sppr114 destination = ~QI#TS114~ END //cause light wounds
+	LAF divine_to_arcane INT_VAR spell_level = 2 STR_VAR source = sppr217 destination = ~QI#TS217~ END //cure moderate wounds
+	LAF divine_to_arcane INT_VAR spell_level = 2 STR_VAR source = sppr220 destination = ~QI#TS220~ END //cause moderate wounds	
+	LAF divine_to_arcane INT_VAR spell_level = 3 STR_VAR source = sppr315 destination = ~QI#TS315~ END //cure medium wounds
+	LAF divine_to_arcane INT_VAR spell_level = 3 STR_VAR source = sppr330 destination = ~QI#TS330~ END //cause medium wounds
+	LAF divine_to_arcane INT_VAR spell_level = 4 STR_VAR source = sppr401 destination = ~QI#TS401~ END //cure serious wounds
+	LAF divine_to_arcane INT_VAR spell_level = 4 STR_VAR source = sppr414 destination = ~QI#TS414~ END //cause serious wounds
+	LAF divine_to_arcane INT_VAR spell_level = 5 STR_VAR source = sppr514 destination = ~QI#TS514~ END //mass cure light wounds
+	LAF divine_to_arcane INT_VAR spell_level = 5 STR_VAR source = sppr523 destination = ~QI#TS523~ END //mass cause light wounds
+
+	
+/**************************************************************************************************
+									Items
+**************************************************************************************************/
+	
+	// Riniya's Necklace
+	COPY ~%MOD_FOLDER%/Items/QI#RNECK.itm~ ~override~
+	SAY NAME1 @3 /*~Riniya's Necklace~*/
+	SAY NAME2 @3 /*~Riniya's Necklace~*/
+	SAY DESC @4 /*~This plain necklace holds a rather shiny, green gemstone. Magic can be seen faintly glowing around the gemstone.
+	
+	STATSTICS:
+	
+	Equipped abilities:
+	- Armor Class: +1
+	- Maximum Hit Points: +5
+	
+	Weight: 1~*/
+	
+	// Gift from The Light
+	COPY ~%MOD_FOLDER%/Items/QI#GIFT.itm~ ~override~
+	SAY NAME1 @5 /*~Warmth's Embrace~*/
+	SAY NAME2 @5 /*~Warmth's Embrace~*/
+	SAY DESC @6 /*~This cloak radiates warmth and protects its wearer from the bitter cold of Icewind Dale. In addition to this, it protects its wearer by affecting both Saving Throws and Armor Class.
+	
+	STATSTICS:
+	
+	Equipped abilities:
+	- Armor Class: +2
+	- Saving Throws: +2
+	- Cold Resistance: +30%
+	- Blur
+	
+	Weight: 3~*/
+	
+/**************************************************************************************************
+									Riniya Main Components
+**************************************************************************************************/
+
+	ACTION_IF GAME_IS ~iwdee~ BEGIN
+		COPY ~%MOD_FOLDER%/Creatures/QI#RIN.cre~	~override/QI#RIN.cre~
+		WRITE_SHORT 0x246 (0x4000 + ~%QI#TROUS%~)
+		
+		SAY NAME1 @7 /*~Riniya~*/
+		SAY NAME2 @7 /*~Riniya~*/
+		
+		SAY BIO @8 /*~When asked about her past, RINIYA mumurs that she is the youngest child of three and could have been considered the "runt" of the three children. She states that she is the only child to have pure white hair and a crown of the darkest black. Her voice grows quieter, as she mentions that her soul has been touched by the darkest and cruelest of devils at birth, but before the darkness could consume her, the goodness and innoncence of her soul won the battle, thus resulting in her split hair color and strange powers.~*/
+		SAY MORALE @9 /*~I can't do this anymore. I can't. I'm sorry!~ [QI#RIN00]*/
+		SAY LEADER @10 /*~I suppose I can lead, but I'd prefer it if someone else were to take the reins.~ [QI#RIN03]*/
+		SAY TIRED @11 /*~I'd like nothing more than to crawl into a nice, warm bed right now.~ [QI#RIN04]*/
+		SAY BORED @12 /*~If we are going to stand here all day, I'd love to be able to bask in the sun whenever possible.~ [QI#RIN05]*/
+		SAY BATTLE_CRY1 @13 /*~No more will you terrorize others!~ [QI#RIN13]*/
+		SAY BATTLE_CRY2 @14 /*~You should've done something better with your life.~ [QI#RIN14]*/
+		SAY BATTLE_CRY3 @15 /*~If only things could've been different for you... ~ [QI#RIN15]*/
+		SAY BATTLE_CRY4 @16 /*~Your cruelty cannot continue!~ [QI#RIN11]*/
+		SAY BATTLE_CRY5 @17 /*~All life should be sacred, but it seems like you're the exception.~ [QI#RIN12]*/
+		SAY DAMAGE @18 /*~~ [QI#RIN16]*/
+		SAY DYING @19 /*~Until next time... ~ [QI#RIN18]*/
+		SAY HURT @20 /*~I can feel my life draining away - help me!~ [QI#RIN17]*/
+		SAY AREA_FOREST @21 /*~Forests should be calming, but I can't shake this feeling of discomfort.~ [QI#RIN10]*/
+		SAY AREA_CITY @22 /*~There's too many people bustling around here - there's just too much going on.~ [QI#RIN09]*/
+		SAY AREA_DUNGEON @23 /*~It's too cold here, are we almost done here?~ [QI#RIN08]*/
+		SAY AREA_DAY @24/* ~I love the daylight. The sun brings so much warmth in everyone's lives.~ [QI#RIN07]*/
+		SAY AREA_NIGHT @25 /*~I'd prefer the night more if there was warmth to the moon.~ [QI#RIN06]*/
+		SAY SELECT_COMMON1 @26 /*~Yes?~ [QI#RIN19]*/
+		SAY SELECT_COMMON2 @27 /*~Is there something I can do?~ [QI#RIN20]*/
+		SAY SELECT_COMMON3 @28 /*~What do you need?~ [QI#RIN21]*/
+		SAY SELECT_COMMON4 @29 /*~I can help with whatever you need.~ [QI#RIN22]*/
+		SAY SELECT_COMMON5 @30 /*~Always. Always at your service, I mean.~ [QI#RIN23]*/
+		SAY SELECT_COMMON6 @31 /*~What's on your mind?~ [QI#RIN24]*/
+		SAY SELECT_ACTION1 @32 /*~I can definitely do that.~ [QI#RIN25]*/
+		SAY SELECT_ACTION2 @33 /*~I'll get to it.~ [QI#RIN26]*/
+		SAY SELECT_ACTION3 @34 /*~If it's something I can do, I will do it.~ [QI#RIN27]*/
+		SAY SELECT_ACTION4 @35 /*~I can do it. Really.~ [QI#RIN28]*/
+		SAY SELECT_ACTION5 @36 /*~I will help as best as I can.~ [QI#RIN29]*/
+		SAY SELECT_ACTION6 @37 /*~You know I'd do it regardless.~ [QI#RIN30]*/
+		SAY SELECT_ACTION7 @38 /*~Of course.~ [QI#RIN31]*/
+		SAY CRITICAL_HIT @39 /*~I did it! Take that!~ [QI#RIN32]*/
+		SAY CRITICAL_MISS @40 /*~I was so close... ~ [QI#RIN33]*/
+		SAY TARGET_IMMUNE @41 /*~I can't penetrate it! What do I do?~ [QI#RIN34]*/
+		SAY INVENTORY_FULL @42 /*~I really can't help you carry that. I don't have anymore room.~ [QI#RIN35]*/
+		SAY SELECT_RARE1 @43 /*~I've always wondered what it would feel like to be a fish... is that a weird thought?~ [QI#RIN36]*/
+		SAY SELECT_RARE2 @44 /*~The sun on my skin is always the best feeling in the world. I wish I could close my eyes and enjoy its warmth forever.~ [QI#RIN37]*/
+		SAY SPELL_DISRUPTED @51 /*~I couldn't cast it - I'm sorry, I was interrupted!~ [QI#RIN39]*/
+		SAY HIDDEN_IN_SHADOWS @45 /*~For now, the shadows are my friends.~ [QI#RIN40]*/
+		SAY SET_A_TRAP @46 /*~Ohh, I hope whoever steps in this won't have to suffer for too long... ~ [QI#RIN41]*/
+		SAY PICKED_POCKET @47 /*~I have it, don't worry. It's ours now.~ [QI#RIN38]*/
+		SAY REACT_TO_DIE_GENERAL ~~
+		
+		WRITE_ASCII 0x248 ~QI#RINS~	#8	// override script
+		WRITE_ASCII 0x2cc ~QI#RIN~ 	#8	// dialogue file
+		WRITE_ASCII 0x280 ~QI#RIN~ 	#32	// death variable
+		WRITE_ASCII 0x34  ~QI#RINS~ #8	// small portrait
+		WRITE_ASCII 0x3c  ~QI#RINM~ #8	// medium portrait
+		
+		ADD_CRE_ITEM ~QI#RNECK~ #0 #0 #0 ~IDENTIFIED~ ~amulet~
+	
+		END
+		
+		
+		/********** Portraits **********/
+			
+		COPY ~%MOD_FOLDER%/Portraits/QI#RINM.bmp~	~override/QI#RINM.bmp~
+		COPY ~%MOD_FOLDER%/Portraits/QI#RINS.bmp~	~override/QI#RINS.bmp~
+	
+		/********** Other Creatures **********/		
+		
+		// Darkness Inside
+		COPY ~%MOD_FOLDER%/Creatures/QI#DARK.cre~ ~override~
+		SAY NAME1 @48 /*~Yhctaz~*/
+		SAY NAME2 @48 /*~Yhctaz~*/
+		WRITE_ASCII 0x248 ~QI#DARK~ #8
+		WRITE_ASCII 0x2cc ~QI#DARK~ #8
+		WRITE_ASCII 0x280 ~QI#DARK~ #32
+		
+		// Light Inside
+		COPY ~%MOD_FOLDER%/Creatures/QI#LIGH.cre~ ~override~
+		SAY NAME1 @49 /*~Iemial~*/
+		SAY NAME2 @49 /*~Iemial~*/
+		WRITE_ASCII 0x248 ~QI#LIGH~ #8
+		WRITE_ASCII 0x2cc ~QI#LIGH~ #8
+		WRITE_ASCII 0x280 ~QI#LIGH~ #32
+		
+		// Cold Bones - Darkness Spawns
+		COPY ~%MOD_FOLDER%/Creatures/QI#CBAXE.cre~ ~override~
+		SAY NAME1 @50 /*~Cold Bones~*/
+		SAY NAME2 @50 /*~Cold Bones~*/
+		WRITE_ASCII 0x248 ~QI#CLDBN~ #8
+		WRITE_ASCII 0x280 ~QI#CBAXE~ #32
+		
+		COPY ~%MOD_FOLDER%/Creatures/QI#CBHND.cre~ ~override~
+		SAY NAME1 @50 /*~Cold Bones~*/
+		SAY NAME2 @50 /*~Cold Bones~*/
+		WRITE_ASCII 0x248 ~QI#CLDBN~ #8
+		WRITE_ASCII 0x280 ~QI#CBHND~ #32
+		
+		COPY ~%MOD_FOLDER%/Creatures/QI#CBSWD.cre~ ~override~
+		SAY NAME1 @50 /*~Cold Bones~*/
+		SAY NAME2 @50 /*~Cold Bones~*/
+		WRITE_ASCII 0x248 ~QI#CLDBN~ #8
+		WRITE_ASCII 0x280 ~QI#CBSWD~ #32
+		
+				
+		/********** Sound **********/
+		LAF HANDLE_AUDIO END
+
+
+		/********** 2da Appending for Dialogues **********/
+		APPEND ~pdialog.2da~
+		~QI#RIN QI#RINP QI#RINJ QI#RIND QI#RINP QI#RINJ QI#RIND QI#RIN~
+		UNLESS ~QI#RIN~
+		
+		
+		/********** Dialogues **********/
+		COMPILE
+			~%MOD_FOLDER%/Dialogues/QI#RIN.d~
+			~%MOD_FOLDER%/Dialogues/QI#RINJ.d~
+			~%MOD_FOLDER%/Dialogues/QI#DARK.d~
+			~%MOD_FOLDER%/Dialogues/QI#LIGH.d~
+		
+		/********** Scripts **********/
+		COMPILE
+			~%MOD_FOLDER%/Scripts/QI#RINS.baf~
+			~%MOD_FOLDER%/Scripts/QI#RIND.baf~
+			~%MOD_FOLDER%/Scripts/QI#DARK.baf~
+			~%MOD_FOLDER%/Scripts/QI#LIGH.baf~
+			~%MOD_FOLDER%/Scripts/QI#CLDBN.baf~
+		
+		// Existing Areas and Scripts	
+		EXTEND_TOP	~AR2100.bcs~	~%MOD_FOLDER%/Scripts/AR2100.baf~
+		EXTEND_TOP	~AR7000.bcs~	~%MOD_FOLDER%/Scripts/AR7000.baf~
+		EXTEND_TOP	~AR1100.bcs~	~%MOD_FOLDER%/Scripts/AR1100.baf~
+		
+
+/**************************************************************************************************
+									Alternative Portraits
+**************************************************************************************************/
+
+BEGIN @3001 /*~Change Riniya's portrait to Alternative 1 by kakakatana at X (formerly Twitter)~*/ DESIGNATED 3010 SUBCOMPONENT @3000 /*~Riniya's Portrait~*/ LABEL RiniyaKakakatana
+	REQUIRE_PREDICATE MOD_IS_INSTALLED "%MOD_FOLDER%.tp2" (ID_OF_LABEL "%MOD_FOLDER%.tp2" RiniyaMain) @1001 /*~This component requires the Riniya main component.~*/
+		COPY ~%MOD_FOLDER%/Portraits/QI#RALTM.bmp~	~override/QI#RINM.bmp~
+		COPY ~%MOD_FOLDER%/Portraits/QI#RALTS.bmp~	~override/QI#RINS.bmp~

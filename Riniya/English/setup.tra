@@ -1,0 +1,88 @@
+@0 = ~troubled soul~
+@1 = ~Troubled Soul~
+@2 = ~TROUBLED SOUL: Purity and corruption are constantly battling for dominance within one's soul. Troubled Souls have powers thrust upon them by the war raging between the divine and demonic forces within them. Troubled Souls have no choice but to endure the conflict between good and evil for as long as they may live, and when they draw upon their magic, they must sacrifice their physical well-being to heal or to harm.
+	
+	Advantages:
+	- Ten divine spells are added to her repertoire, all the way up to the 5th level. These are listed below:
+		1st Level: Cure Light Wounds and Cause Light Wounds.
+		4th Level: Cure Moderate Wounds and Cause Moderate Wounds.
+		6th Level: Cure Medium Wounds and Cause Medium Wounds.
+		8th Level: Cure Serious Wounds and Cause Serious Wounds.
+		10th Level: Mass Cure Light Wounds and Mass Cause Light Wounds.
+
+	Disadvantages:
+	- Incurs a -2 penalty to Constitution~
+@3 = ~Riniya's Necklace~
+@4 = ~This plain necklace holds a rather shiny green gemstone. Magic can be seen faintly glowing around the gemstone.
+	
+	STATISTICS:
+	
+	Equipped abilities:
+	- Armor Class: +1
+	- Maximum Hit Points: +5
+	
+	Weight: 1~
+@5 = ~Warmth's Embrace~
+@6 = ~This cloak radiates warmth and protects its wearer from the bitter cold of Icewind Dale. In addition to this, it protects its wearer by affecting both Saving Throws and Armor Class.
+	
+	STATISTICS:
+	
+	Equipped abilities:
+	- Armor Class: +2
+	- Saving Throws: +2
+	- Cold Resistance: +30%
+	- Blur
+	
+	Weight: 3~
+@7 = ~Riniya~
+@8 = ~When asked about her past, RINIYA murmurs that she is the youngest child of three and could have been considered the "runt" of the three children. She states that she is the only child to have pure white hair and a crown of darkest black. Her voice grows quieter as she mentions that her soul was touched by the darkest and cruelest of devils at birth. But before the darkness could consume her, the goodness and innocence of her soul won the battle, thus resulting in her split hair color and strange powers.~
+@9 = ~I can't do this anymore. I can't. I'm sorry!~ [QI#RIN00]
+@10 = ~I suppose I can lead, but I'd prefer it if someone else were to take the reins.~ [QI#RIN03]
+@11 = ~I'd like nothing more than to crawl into a nice, warm bed right now.~ [QI#RIN04]
+@12 = ~If we are going to stand here all day, I'd love to be able to bask in the sun whenever possible.~ [QI#RIN05]
+@13 = ~No more will you terrorize others!~ [QI#RIN13]
+@14 = ~You should've done something better with your life.~ [QI#RIN14]
+@15 = ~If only things could've been different for you... ~ [QI#RIN15]
+@16 = ~Your cruelty cannot continue!~ [QI#RIN11]
+@17 = ~All life should be sacred, but it seems like you're the exception.~ [QI#RIN12]
+@18 = ~~ [QI#RIN16]
+@19 = ~Until next time... ~ [QI#RIN18]
+@20 = ~I can feel my life draining away - help me!~ [QI#RIN17]
+@21 = ~Forests should be calming, but I can't shake this feeling of discomfort.~ [QI#RIN10]
+@22 = ~There's too many people bustling around here - there's just too much going on.~ [QI#RIN09]
+@23 = ~It's too cold here. Are we almost done here?~ [QI#RIN08]
+@24 = ~I love the daylight. The sun brings so much warmth into everyone's lives.~ [QI#RIN07]
+@25 = ~I'd prefer the night if there were warmth to the moon.~ [QI#RIN06]
+@26 = ~Yes?~ [QI#RIN19]
+@27 = ~Is there something I can do?~ [QI#RIN20]
+@28 = ~What do you need?~ [QI#RIN21]
+@29 = ~I can help with whatever you need.~ [QI#RIN22]
+@30 = ~Always. Always at your service, I mean.~ [QI#RIN23]
+@31 = ~What's on your mind?~ [QI#RIN24]
+@32 = ~I can definitely do that.~ [QI#RIN25]
+@33 = ~I'll get to it.~ [QI#RIN26]
+@34 = ~If it's something I can do, I will do it.~ [QI#RIN27]
+@35 = ~I can do it. Really.~ [QI#RIN28]
+@36 = ~I will help as best as I can.~ [QI#RIN29]
+@37 = ~You know I'd do it regardless.~ [QI#RIN30]
+@38 = ~Of course.~ [QI#RIN31]
+@39 = ~I did it! Take that!~ [QI#RIN32]
+@40 = ~I was so close... ~ [QI#RIN33]
+@41 = ~I can't penetrate it! What do I do?~ [QI#RIN34]
+@42 = ~I really can't help you carry that. I don't have any more room.~ [QI#RIN35]
+@43 = ~I've always wondered what it would feel like to be a fish... Is that a weird thought?~ [QI#RIN36]
+@44 = ~The sun on my skin is always the best feeling in the world. I wish I could close my eyes and enjoy its warmth forever.~ [QI#RIN37]
+@45 = ~For now, the shadows are my friends.~ [QI#RIN40]
+@46 = ~Ohh, I hope whoever steps in this won't have to suffer for too long... ~ [QI#RIN41]
+@47 = ~I have it. Don't worry. It's ours now.~ [QI#RIN38]
+@48 = ~Yhctaz~
+@49 = ~Iemial~
+@50 = ~Cold Bones~
+@51 = ~I couldn't cast it - I'm sorry! I was interrupted!~ [QI#RIN39]
+
+
+@1000 = ~Riniya for IWD:EE~
+@1001 = ~This component requires the Riniya main component.~
+
+@3000 = ~Riniya's Portrait~
+@3001 = ~Change Riniya's portrait to Alternative 1 by kakakatana at X (formerly Twitter)~

@@ -1,0 +1,15 @@
+/**************************************************************************************************
+									Return to Easthaven
+**************************************************************************************************/
+
+// Spawning The Light
+IF
+	InParty("QI#RIN")
+	Global("QI#RiniyaProtected","GLOBAL",1)
+	Global("QI#LightSpawns","GLOBAL",0)
+THEN
+RESPONSE #100
+	SetGlobal("QI#LightSpawns","GLOBAL",1)
+	CreateCreature("QI#LIGH",[1113.623],6)
+	Continue()	 
+END 

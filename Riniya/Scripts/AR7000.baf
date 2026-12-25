@@ -1,0 +1,29 @@
+	
+/**************************************************************************************************
+									Wyrm's Tooth Transition Area
+**************************************************************************************************/
+
+// Spawning The Darkness
+IF
+	InParty("QI#RIN")
+	Global("QI#DarkSpawns","GLOBAL",0)
+THEN
+RESPONSE #100
+	SetGlobal("QI#DarkSpawns","GLOBAL",1)
+	CreateCreature("QI#DARK",[614.625],1)
+	Continue()	 
+END 
+
+// Spawning Cold Bones
+IF
+	InParty("QI#RIN")
+	Global("QI#RiniyaSoulFight","GLOBAL",4) 
+	Global("QI#RiniyaProtected","GLOBAL",1)
+THEN
+RESPONSE #100
+	SetGlobal("QI#RiniyaSoulFight","GLOBAL",5)
+	CreateCreature("QI#CBHND",[561.622],1)
+	CreateCreature("QI#CBAXE",[655.638],1)
+	CreateCreature("QI#CBAXE",[708.587],1)
+	Continue()
+END 

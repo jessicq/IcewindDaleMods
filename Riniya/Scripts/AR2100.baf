@@ -1,0 +1,12 @@
+/**************************************************************************************************
+								Riniya's Location: Kuldahar
+**************************************************************************************************/
+
+IF
+	Global("QI#RiniyaSpawns","GLOBAL",0)
+THEN
+RESPONSE #100
+	SetGlobal("QI#RiniyaSpawns","GLOBAL",1)
+	CreateCreature("QI#RIN",[740.1330],7)
+	Continue()
+END 
