@@ -20,7 +20,7 @@ Kesslan is a **true neutral wood elf** and a **ranger with the Beast Master kit*
 
 ## Traveling together
 
-- **The missing longbow.** Kesslan last saw the thief heading deeper into Dragon’s Eye. Keep an eye out for a Tough Lizard Man on the second level.
+- **Kesslan’s Longbow.** When Kesslan tells you who took his bow, the search appears in your journal. Look for a Tough Lizard Man on the second level of Dragon’s Eye. Keep the bow in the party’s inventory until Kesslan recognizes it and the quest moves to your completed entries.
 - **On the road.** Kesslan has opinions about the people you meet and the way they treat the land. He’s particularly taken with Kuldahar’s Great Tree. If you get the chance, let him meet a cow.
 - **Voice acting.** Nick voices Kesslan’s custom soundset. Conversations are text only.
 
@@ -30,9 +30,22 @@ Kesslan may take an interest in **the first character in your party**, regardles
 
 Over the course of **up to 13 conversations**, Kesslan will ask what brought you north, what you plan to do afterward, and what you think of humans. If you happen to be human yourself, he’ll still expect an answer.
 
-Your choices can bring you closer or end the relationship. Once you’re together, select your first character and speak to Kesslan directly. Ask what’s on his mind, take his hand, or see what he makes of a hint about the cold.
+Kesslan holds strong prejudices against humans. Growing close to him won’t change those convictions. You can challenge him, and some disagreements can end the relationship.
 
-**Has Kesslan been quiet for a while?** The first talk and each subsequent one have a one-hour real-time delay. Resting won’t advance the timer. Keep Kesslan within sight of your first character, out of combat and away from enemies. The second talk waits until you’ve defeated the enemy at the bottom of Dragon’s Eye. The final talk becomes available in Chapter 6 or later.
+**Your turn to talk.** Once you’re together, select your first character and speak to Kesslan directly. Ask what’s on his mind, take his hand, or see what he makes of a hint about the cold.
+
+If you’re still together after the final romance talk, ask about his home, what he admires about you, or whether he’ll share a secret. His answers can vary. You might be surprised by what passes for mischief when an elf has centuries to spare.
+
+**Has Kesslan been quiet for a while?** Allow an hour of real time before the first talk and between talks. Resting won’t advance the timer. Keep Kesslan within sight of your first character, out of combat and away from enemies. The second talk waits until you’ve defeated the enemy at the bottom of Dragon’s Eye. The final talk becomes available in Chapter 6 or later.
+
+<details><summary>How to unlock two optional conversations (story spoilers)</summary>
+
+1. **The Severed Hand.** Ask Larrel about the time of darkness. Follow his account until he explains how he became a baelnorn. Once you’ve completed romance talk 12, speak to Kesslan directly and ask whether destruction at elven hands is any less grievous than at human hands.
+2. **Nym.** With Kesslan present, ask Nym about the dangers of his trade. Ask where he’s been, then press him about the treasury of Dorn’s Deep. Kesslan must speak up during Nym’s confession. After you’ve discussed the Severed Hand with Kesslan, speak to him again and ask whether he remembers that conversation.
+
+You can hear Nym’s confession before or after the first discussion. Each topic is available once while the romance is active.
+
+</details>
 
 ## Installing on Windows
 
@@ -68,4 +81,4 @@ Special thanks to **LavaDelVortel** for your thoughtful advice and steady encour
 
 ## Version history
 
-**v1.0** · Initial release with Kesslan, his personal longbow, a custom soundset, and an optional romance with 13 conversations.
+**v1.0** · Initial release with Kesslan, a journal quest for his longbow, a custom soundset, and an optional romance with 13 scheduled conversations and additional topics you can raise yourself.

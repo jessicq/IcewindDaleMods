@@ -95,8 +95,13 @@ BEGIN @42 /*~Kesslan for IWD:EE~*/ DESIGNATED 1000 LABEL KesslanMain
 		UNLESS ~QI#KESS~
 		
 		/********** Dialogues **********/
+		LOAD_TRA ~%MOD_FOLDER%/%LANGUAGE%/QI#QUEST.tra~
+		OUTER_SET qi_kess_j0 = RESOLVE_STR_REF(@0)
+		OUTER_SET qi_kess_j1 = RESOLVE_STR_REF(@1)
+		
 		COMPILE
 			~%MOD_FOLDER%/Dialogues/QI#KESS.d~
+		COMPILE EVALUATE_BUFFER
 			~%MOD_FOLDER%/Dialogues/QI#KESSJ.d~
 		
 		/********** Scripts **********/
@@ -107,4 +112,9 @@ BEGIN @42 /*~Kesslan for IWD:EE~*/ DESIGNATED 1000 LABEL KesslanMain
 		EXTEND_TOP	~AR4001.bcs~	~%MOD_FOLDER%/Scripts/AR4001.baf~	
 		EXTEND_TOP	~AR4002.bcs~	~%MOD_FOLDER%/Scripts/AR4002.baf~
 		
+		/********** Quests **********/
+		ADD_JOURNAL TITLE (@44)
+			@0
+			@1
+		USING ~%MOD_FOLDER%/%LANGUAGE%/QI#QUEST.tra~
 		
