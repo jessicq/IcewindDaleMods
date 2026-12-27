@@ -1,0 +1,13 @@
+/**************************************************************************************************
+									Dragon's Eye: Level 1
+**************************************************************************************************/
+
+// Kesslan Spawns
+IF
+	Global("QI#KesslanSpawns","GLOBAL",0)
+THEN
+RESPONSE #100
+	SetGlobal("QI#KesslanSpawns","GLOBAL",1)
+	CreateCreature("QI#KESS",[2663.2600],7)
+	Continue()
+END 

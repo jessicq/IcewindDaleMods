@@ -1,0 +1,13 @@
+/**************************************************************************************************
+									Dragon's Eye: Level 1
+**************************************************************************************************/
+
+// Tough Lizard Man Spawns
+IF
+	Global("QI#KesslanBowSpawns","GLOBAL",0)
+THEN
+RESPONSE #100
+	SetGlobal("QI#KesslanBowSpawns","GLOBAL",1)
+	CreateCreature("QI#LIZB",[1764.424],12)
+	Continue()
+END 

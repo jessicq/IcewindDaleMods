@@ -1,0 +1,110 @@
+BACKUP ~Kesslan/backup~
+AUTHOR ~jmaeq~
+VERSION ~v1.0~
+
+AUTO_TRA	~Kesslan\%s~
+LANGUAGE	~English~	~English~	~%MOD_FOLDER%/English/Setup.tra~
+
+BEGIN @42 /*~Kesslan for IWD:EE~*/ DESIGNATED 1000 LABEL KesslanMain
+
+    APPEND ~STATE.IDS~ ~0x80101FEF CD_STATE_NOTVALID~
+    UNLESS ~CD_STATE_NOTVALID~
+	
+/**************************************************************************************************
+									Kesslan Main Components
+**************************************************************************************************/
+	
+	ACTION_IF GAME_IS ~iwdee~ BEGIN
+		COPY ~%MOD_FOLDER%/Creatures/QI#KESS.cre~	~override/QI#KESS.cre~
+		
+		SAY NAME1 @0 /*~Kesslan~*/
+		SAY NAME2 @0 /*~Kesslan~*/
+		
+		SAY BIO @1 /*~When asked about KESSLAN's past, he promptly states that he was brought into this world beneath the boughs of ancient forests, where the paths are known only to beasts and those who listen to them. He learned from an early age to move without sound, to read the warnings written in broken twigs and disturbed leaves, and to trust the instincts of animals more readily than the words of people.
+		
+		Kesslan firmly states that he has left his home to investigate animals fleeing south from the northern reaches, driven by winters harsher than memory should allow. Though he now travels with others, his purpose remains unchanged: to uncover what has driven the beasts from their lands, and whether the balance of the wild can yet be restored.~*/
+		SAY MORALE @2 /*~Traveling with you was a mistake.~*/
+		SAY LEADER @3 /*~I don't want to lead. Remove me from this position.~*/
+		SAY TIRED @4 /*~I need sleep.~*/
+		SAY BORED @5 /*~We are losing too much time.~*/
+		SAY BATTLE_CRY1 @6 /*~Nature will use your corpse as fertilizer.~*/
+		SAY BATTLE_CRY2 @7 /*~I will hunt you in this life and the next.~*/
+		SAY BATTLE_CRY3 @8 /*~My beasts will tear you to shreds!~*/
+		SAY BATTLE_CRY4 @9 /*~You'll make a fine meal for my beasts.~*/
+		SAY BATTLE_CRY5 @10 /*~I have tamed many beasts in my life. You are no trouble to me.~*/
+		SAY DAMAGE @11 /*~Just a scratch.~*/
+		SAY DYING @12 /*~It is my time... ~*/
+		SAY HURT @13 /*~You'll not take me so easily.~*/
+		SAY AREA_FOREST @14 /*~Home sweet home.~*/
+		SAY AREA_CITY @15 /*~This place is ugly.~*/
+		SAY AREA_DUNGEON @16 /*~No room for greem life to grow here.~*/
+		SAY AREA_DAY @17 /*~It's a good day for nature to blossom.~*/
+		SAY AREA_NIGHT @18 /*~The night breeze is a welcome touch.~*/
+		SAY SELECT_COMMON1 @19 /*~Hm?~*/
+		SAY SELECT_COMMON2 @20 /*~What?~*/
+		SAY SELECT_COMMON3 @21 /*~What do you need of me?~*/
+		SAY SELECT_COMMON4 @22 /*~Anything else?~*/
+		SAY SELECT_COMMON5 @23 /*~Yes?~*/
+		SAY SELECT_COMMON6 @24 /*~What now?~*/
+		SAY SELECT_ACTION1 @25 /*~Hm.~*/
+		SAY SELECT_ACTION2 @26 /*~Okay.~*/
+		SAY SELECT_ACTION3 @27 /*~I'll go.~*/
+		SAY SELECT_ACTION4 @28 /*~I'm there.~*/
+		SAY SELECT_ACTION5 @29 /*~I understand.~*/
+		SAY SELECT_ACTION6 @30 /*~If that's what is best.~*/
+		SAY SELECT_ACTION7 @31 /*~I hear you.~*/
+		SAY CRITICAL_HIT @32 /*~As expected.~*/
+		SAY CRITICAL_MISS @33 /*~I need to aim better.~*/
+		SAY TARGET_IMMUNE @34 /*~This is not working.~*/
+		SAY INVENTORY_FULL @35 /*~I don't have space.~*/
+		SAY SELECT_RARE1 @36 /*~This party is like a pack of wolves except with less claws and fangs.~*/
+		SAY SELECT_RARE2 @37 /*~I dislike being bothered.~*/
+		SAY SPELL_DISRUPTED @38 /*~I hate disruptions.~*/
+		SAY HIDDEN_IN_SHADOWS @39 /*~This is more like it.~*/
+		SAY SET_A_TRAP @40 /*~A trap set for the prey.~*/
+		SAY PICKED_POCKET @41 /*~This will find better use in my hands.~*/
+		
+		WRITE_ASCII 0x248 ~QI#KESS~		#8	// override script
+		WRITE_ASCII 0x2cc ~QI#KESS~ 	#8	// dialogue file
+		WRITE_ASCII 0x280 ~QI#KESS~ 	#32	// death variable
+		WRITE_ASCII 0x34  ~QI#KESSS~ 	#8	// small portrait
+		WRITE_ASCII 0x3c  ~QI#KESSM~ 	#8	// medium portrait		
+		
+		END
+		
+		/********** Portraits **********/
+		COPY ~%MOD_FOLDER%/Portraits/QI#KESSM.bmp~	~override/QI#KESSM.bmp~
+		COPY ~%MOD_FOLDER%/Portraits/QI#KESSS.bmp~	~override/QI#KESSS.bmp~
+		
+		/********** Other Creatures **********/	
+		COPY ~%MOD_FOLDER%/Creatures/QI#LIZB.cre~	~override~
+		SAY NAME1 @43 /*~Tough Lizard Man~*/
+		SAY NAME2 @43 /*~Tough Lizard Man~*/
+		
+		/********** Items **********/	
+		COPY ~%MOD_FOLDER%/Items/QI#KESSB.itm~		~override~
+		SAY NAME1 @44 /*~Kesslan's Longbow~*/
+		SAY NAME2 @44 /*~Kesslan's Longbow~*/
+		
+		/********** Sound **********/
+		LAF HANDLE_AUDIO END
+	
+		/********** 2da Appending for Dialogues **********/
+		APPEND ~pdialog.2da~
+			~QI#KESS QI#KESSP QI#KESSJ QI#KESSD QI#KESSP QI#KESSJ QI#KESSD QI#KESS~
+		UNLESS ~QI#KESS~
+		
+		/********** Dialogues **********/
+		COMPILE
+			~%MOD_FOLDER%/Dialogues/QI#KESS.d~
+			~%MOD_FOLDER%/Dialogues/QI#KESSJ.d~
+		
+		/********** Scripts **********/
+		COMPILE
+			~%MOD_FOLDER%/Scripts/QI#KESS.baf~
+		
+		// Existing Areas and Scripts	
+		EXTEND_TOP	~AR4001.bcs~	~%MOD_FOLDER%/Scripts/AR4001.baf~	
+		EXTEND_TOP	~AR4002.bcs~	~%MOD_FOLDER%/Scripts/AR4002.baf~
+		
+		
