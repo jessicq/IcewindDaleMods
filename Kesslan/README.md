@@ -74,6 +74,7 @@ You’ll need **Icewind Dale: Enhanced Edition**. This release is in English. Cl
 - **jmaeq** — Mod author
 - **itaXita** on DeviantArt — Default portrait
 - **Nick** (@nicks_voice on Fiverr) — Voice of Kesslan
+- **Nikita Kondrashev** on Pixabay — Music for Kesslan’s Romance Soundtrack
 - **RebeccaQ** — Proofreading
 - **WeiDU** — Mod installation tools
 
