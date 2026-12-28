@@ -178,6 +178,8 @@ IF
 		Global("QI#KesslanRomanceTalk","GLOBAL",24)
 THEN
 	RESPONSE #100
+		PlaySong(0)
+		PlaySound("QI#KESS")
 		StartDialogueNoSet(Player1)
 END 
 
@@ -211,6 +213,8 @@ IF
 	Global("QI#KesslanRomanceTalk","GLOBAL",26)
 THEN
 	RESPONSE #100
+		PlaySong(0)
+		PlaySound("QI#KESS")
 		StartDialogueNoSet(Player1)
 END 
 
